@@ -74,6 +74,7 @@ onebot
 napcat
 gosu
 toolsets
+qqbot
 
 xreadlink
 xgethostname

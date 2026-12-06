@@ -48,12 +48,8 @@ jobs:
             file: services/docker/auto-backup/Dockerfile
             target: ""
           - image: crupest-hermes
-            context: .
+            context: services/docker/hermes
             file: services/docker/hermes/Dockerfile
-            target: ""
-          - image: crupest-chatbot-adapter
-            context: hermes-chatbot
-            file: hermes-chatbot/adapter/Dockerfile
             target: ""
 
     steps:
