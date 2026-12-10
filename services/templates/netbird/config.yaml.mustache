@@ -12,6 +12,13 @@ server:
 
   auth:
     issuer: "https://{{CRUPEST_NETBIRD_DOMAIN}}/oauth2"
+    # Required, not optional: Dex validates the redirect URI on
+    # /oauth2/auth/local, whose registered list is dashboardRedirectURIs plus
+    # generated defaults. Leaving this empty registers no /nb-auth and the
+    # login page fails with "Unregistered redirect_uri".
+    dashboardRedirectURIs:
+      - "https://{{CRUPEST_NETBIRD_DOMAIN}}/nb-auth"
+      - "https://{{CRUPEST_NETBIRD_DOMAIN}}/nb-silent-auth"
     cliRedirectURIs:
       - "http://localhost:53000/"
 
