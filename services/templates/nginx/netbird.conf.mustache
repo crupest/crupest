@@ -1,0 +1,54 @@
+upstream netbird_dashboard {
+    server netbird-dashboard:80;
+    keepalive 10;
+}
+
+upstream netbird_server {
+    server netbird-server:80;
+}
+
+server {
+    server_name {{CRUPEST_NETBIRD_DOMAIN}};
+
+    # Same multi-domain certificate as the other sites.
+    include conf.d/common/https;
+
+    # gRPC streams and WebSockets are long-lived; the 60s defaults cut them.
+    client_header_timeout 1d;
+    client_body_timeout 1d;
+    grpc_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+    # Relay, plus the signal/management WebSockets.
+    location ~ ^/(relay|ws-proxy/) {
+        proxy_pass http://netbird_server;
+        include conf.d/common/reverse-proxy;
+        proxy_read_timeout 1d;
+    }
+
+    # Native gRPC. grpc:// is h2c to the backend; client side is TLS + HTTP/2
+    # via the http2 on in common/https.
+    location ~ ^/(signalexchange\.SignalExchange|management\.(ManagementService|ProxyService))/ {
+        grpc_pass grpc://netbird_server;
+        grpc_read_timeout 1d;
+        grpc_send_timeout 1d;
+        grpc_socket_keepalive on;
+    }
+
+    # REST API and the embedded IdP (Dex). (/|$) also catches bare /api and
+    # /oauth2 so they do not fall through to the dashboard.
+    location ~ ^/(api|oauth2)(/|$) {
+        proxy_pass http://netbird_server;
+        include conf.d/common/reverse-proxy;
+    }
+
+    location / {
+        proxy_pass http://netbird_dashboard;
+        include conf.d/common/reverse-proxy;
+    }
+}
+
+server {
+    server_name {{CRUPEST_NETBIRD_DOMAIN}};
+
+    include conf.d/common/http;
+}

@@ -1,0 +1,21 @@
+# Combined server: management + signal + relay + STUN in one process, behind nginx.
+#
+# Everything else stays at the image default and is therefore omitted: stunPorts
+# 3478, metricsPort 9090, healthcheckAddress ":9000", dataDir /var/lib/netbird,
+# store sqlite, logLevel info. signalUri, relays and stuns are derived from
+# exposedAddress. Secrets come from NB_AUTH_SECRET / NB_STORE_ENCRYPTION_KEY.
+server:
+  # Image default is :443; TLS terminates at nginx.
+  listenAddress: ":80"
+
+  exposedAddress: "https://{{CRUPEST_NETBIRD_DOMAIN}}:443"
+
+  auth:
+    issuer: "https://{{CRUPEST_NETBIRD_DOMAIN}}/oauth2"
+    cliRedirectURIs:
+      - "http://localhost:53000/"
+
+  # The 0.0.0.0/0 default trusts X-Forwarded-For from every client and is
+  # warned about at startup. Pin it to nginx (its ipv4_address in docker-compose).
+  reverseProxy:
+    trustedPeers: ["172.21.5.2/32"]

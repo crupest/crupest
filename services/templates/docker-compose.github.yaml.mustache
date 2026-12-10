@@ -21,6 +21,8 @@ services:
       - webdav
       - roundcubemail
       - mail-server
+      - netbird-server
+      - netbird-dashboard
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "https://{{CRUPEST_DOMAIN}}/"]
       interval: 30s
@@ -97,6 +99,27 @@ services:
     networks:
       default:
         ipv4_address: "172.21.5.5"
+
+  netbird-server:
+    image: netbirdio/netbird-server:latest
+    env_file:
+      - "./{{CRUPEST_GENERATED_DIR}}/envs/netbird-server.env"
+    volumes:
+      - "./{{CRUPEST_GENERATED_NETBIRD_DIR}}/config.yaml:/etc/netbird/config.yaml:ro"
+      - "./{{CRUPEST_DATA_NETBIRD_DIR}}:/var/lib/netbird"
+    ports:
+      - "3478:3478/udp"
+    networks:
+      default:
+        ipv4_address: "172.21.5.7"
+
+  netbird-dashboard:
+    image: netbirdio/dashboard:latest
+    env_file:
+      - "./{{CRUPEST_GENERATED_DIR}}/envs/netbird-dashboard.env"
+    networks:
+      default:
+        ipv4_address: "172.21.5.9"
 
   auto-backup:
     image: ghcr.io/{{CRUPEST_GITHUB}}/crupest-auto-backup:latest
