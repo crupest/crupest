@@ -27,6 +27,8 @@ local function setup()
         function() require("sidekick.cli").send({ msg = "{selection}" }) end)
     vim.keymap.set({ "n", "x" }, "<leader>ap",
         function() require("sidekick.cli").prompt() end)
+    vim.keymap.set({ "n" }, "<leader>ao",
+        function() require("sidekick.cli").toggle({ name = "opencode", focus = true }) end)
 end
 
 return {

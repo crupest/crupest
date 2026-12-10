@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
         if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
             vim.notify("Build telescope-fzf-native.nvim native module...", vim.log.levels.INFO)
             local r = vim.system({ 'cmake', '-S.', '-Bbuild', '-DCMAKE_BUILD_TYPE=Release' }, { cwd = ev.data.path })
-            :wait()
+                :wait()
             if r.code ~= 0 then
                 vim.notify("Failed to build telescope-fzf-native.nvim native module! Configuration failed.",
                     vim.log.levels.ERROR)
@@ -75,7 +75,7 @@ vim.cmd([[
     endif
 ]])
 
-if vim.g.neovide or vim.env.ALACRITTY_WINDOW_ID then
+if vim.g.neovide or vim.env.ALACRITTY_WINDOW_ID or (vim.env.ALACRITTY_LOG and vim.fn.has("win32") ~= 0) then
     vim.opt.guifont = "Maple Mono";
     vim.g.neovide_normal_opacity = 0.95;
     vim.g.neovide_input_ime = false;
