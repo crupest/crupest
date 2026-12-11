@@ -3,9 +3,10 @@ local function setup()
         require("setup.win").setup()
     end
 
-    vim.opt.termguicolors = true;
-    vim.opt.fileformats = "unix,dos";
-    vim.opt.number = true;
+    vim.opt.termguicolors = true
+    vim.opt.fileformats = "unix,dos"
+    vim.opt.number = true
+    vim.opt.foldlevelstart = 99
 
     vim.g.load_doxygen_syntax = true;
     vim.g.doxygen_javadoc_autobrief = false;
