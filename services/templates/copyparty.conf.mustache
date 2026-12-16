@@ -17,11 +17,18 @@
 
 [accounts]
   {{CRUPEST_NAME}}: {{CRUPEST_COPYPARTY_HASHED_PASSWORD}}
+  sync-clipboard: {{CRUPEST_COPYPARTY_SYNC_CLIPBOARD_HASHED_PASSWORD}}
 
 [/]
   /w
   accs:
     A: {{CRUPEST_NAME}}
+
+[/sync-clipboard]
+  /w/sync-clipboard
+  accs:
+    A: {{CRUPEST_NAME}}
+    A: sync-clipboard
 
 [/share]
   /w/share
