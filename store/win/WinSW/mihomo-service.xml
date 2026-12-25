@@ -2,14 +2,19 @@
   <id>mihomo</id>
   <name>mihomo</name>
   <description>Runs mihomo as a Windows service.</description>
-  <executable>C:\Users\crupe\AppData\Local\Microsoft\WinGet\Links\mihomo-windows-amd64.exe</executable>
+  <executable>C:\Program Files\WinGet\Links\mihomo-windows-amd64.exe</executable>
   <arguments>-d %BASE%</arguments>
   <workingdirectory>%BASE%</workingdirectory>
+  <!-- To create tun device, SYSTEM permission is required. -->
+  <!--
+    <serviceaccount>
+        <username>NT AUTHORITY\NetworkService</username>
+    </serviceaccount>
+  -->
   <logpath>%BASE%\logs</logpath>
   <log mode="roll" />
   <onfailure action="restart" delay="0 sec" />
   <onfailure action="restart" delay="10 sec" />
   <onfailure action="restart" delay="30 sec" />
-  <onfailure action="none" />
-  <resetfailure>1 sec</resetfailure>
+  <resetfailure>1 min</resetfailure>
 </service>

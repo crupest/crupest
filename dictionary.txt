@@ -75,6 +75,7 @@ napcat
 gosu
 toolsets
 qqbot
+mihomo
 
 xreadlink
 xgethostname

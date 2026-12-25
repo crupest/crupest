@@ -10,6 +10,5 @@
   <onfailure action="restart" delay="0 sec" />
   <onfailure action="restart" delay="10 sec" />
   <onfailure action="restart" delay="30 sec" />
-  <onfailure action="none" />
-  <resetfailure>1 sec</resetfailure>
+  <resetfailure>1 min</resetfailure>
 </service>
