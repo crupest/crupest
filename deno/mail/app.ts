@@ -49,7 +49,11 @@ export function createHono({ logger, outbound, inbound }: {
     logger.error("Hono handler threw an uncaught error.", err);
     return c.json({ message: "Server error, check its log." }, 500);
   });
-  hono.use(honoLogger());
+  const requestLogger = honoLogger();
+  hono.use((context, next) =>
+    // To avoid /health being logged
+    context.req.path === "/health" ? next() : requestLogger(context, next)
+  );
   hono.get("/health", (context) => context.text("OK"));
   hono.post("/send/raw", async (context) => {
     const body = await context.req.text();

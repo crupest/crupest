@@ -44,7 +44,7 @@ done
   --helper-home-dir=/data/spamassassin \
   --max-children=5 \
   --pidfile=/run/spamd/spamd.pid \
-  --syslog=stderr &
+  --syslog=/dev/stdout &
 service_pids+=("$!")
 
 tries=0
