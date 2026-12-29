@@ -1,6 +1,5 @@
 # Official Hermes image plus the static files that belong in the image.
-# QQ Bot itself is installed at first boot by the cont-init hook, not here.
-FROM nousresearch/hermes-agent:v0.23.6
+FROM nousresearch/hermes-agent:v1.1.2
 
 # The custom web backend was previously a bind mount; bake it into the same
 # bundled plugins tree so the container has no extra runtime mount.
@@ -11,5 +10,5 @@ COPY web-plugin/crupest_deepseek /opt/hermes/plugins/web/crupest_deepseek
 # is absent.
 COPY SOUL.md /opt/hermes/docker/SOUL.md
 
-# First-boot init for qqbot.
+# Per-platform default config for qqbot.
 COPY init.sh /etc/cont-init.d/02-hermes

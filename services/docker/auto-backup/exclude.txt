@@ -2,3 +2,7 @@ data/open-webui/cache
 data/hermes/.cache
 data/hermes/.hermes/cache
 data/hermes/.hermes/models_dev_cache.json
+data/hermes/cache
+data/hermes/installs
+data/hermes/sandboxes
+data/hermes/models_dev_cache.json
